@@ -92,3 +92,4 @@ import Collatz.CycleUnique
 import Collatz.CycleProduct
 import Collatz.CycleSandwich
 import Collatz.CycleUpper
+import Collatz.CycleSum
