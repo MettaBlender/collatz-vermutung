@@ -91,3 +91,4 @@ import Collatz.Negative
 import Collatz.CycleUnique
 import Collatz.CycleProduct
 import Collatz.CycleSandwich
+import Collatz.CycleUpper
