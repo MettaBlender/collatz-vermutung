@@ -1336,6 +1336,16 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     3 ^ oddsT p n * (n + 1) ≤ 2 ^ p * n + 2 ^ oddsT p n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 94: Obere Böhm–Sontacchi-Schranke für jedes Zyklus-Element</h4>
+    <p>In $c_k(n) = \sum 3^{O-1-i} 2^{a_i}$ sind die Exponenten höchstens $a_i \le k - O + i$. Daher gilt $c_k(n) \le 2^{k-O}(3^O - 2^O)$. Für einen Zyklus $T^p(n) = n$ folgt
+    $$2^O\,(2^p - 3^O)\, n \le 2^p\,(3^O - 2^O).$$
+    Das gilt für <em>jedes</em> Element des Zyklus, auch für das Maximum. Mit Satz 93 liegt jedes Zyklus-Element zwischen $\frac{3^O - 2^O}{2^p - 3^O}$ und $\frac{2^{p-O}(3^O - 2^O)}{2^p - 3^O}$.</p>
+    <pre class="lean">theorem cycle_upper_sandwich {n p : Nat} (hc : Titer p n = n) :
+    2 ^ p * n * 2 ^ oddsT p n + 2 ^ p * 2 ^ oddsT p n
+      ≤ 2 ^ p * 3 ^ oddsT p n + 3 ^ oddsT p n * n * 2 ^ oddsT p n</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1399,7 +1409,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 93, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 94, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
