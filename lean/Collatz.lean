@@ -89,3 +89,4 @@ import Collatz.CoeffStopping
 import Collatz.ModThree
 import Collatz.Negative
 import Collatz.CycleUnique
+import Collatz.CycleProduct

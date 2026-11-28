@@ -82,6 +82,8 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `../lean-mathlib/CollatzM/CycleGap.lean` | Satz 88 (mit Mathlib): aus 2^L·μ^k < 3^O·(μ+1)^k (Satz 77b) folgt (L/O − log₂ 3)·log 2 < 1/μ. Das Zyklus-Minimum ist durch den Abstand von L/O zu log₂ 3 beschränkt. |
 | `../lean-mathlib/CollatzM/RhinAxiom.lean` | **Satz 89 (BEDINGT, nutzt das zitierte Axiom `rhin_simons_de_weger` = Simons–de Weger 2005, Lemma 12, nach Rhin 1987):** das Minimum μ eines k-Block-Zyklus mit O ungeraden Schritten erfüllt μ < O·e^{13.3(0.46057+log O)} ≈ 458·O^14.3. Kein axiomfreier Beweis. |
 | `../lean-mathlib/CollatzM/CycleExpBound.lean` | Satz 90 (mit Mathlib, axiomfrei): aus 3^O < 2^L folgt L·log2 − O·log3 ≥ 1/(3^O+1); mit Satz 88 hat jeder k-Block-Zyklus ein Minimum μ < O·(3^O+1). |
+| `Collatz/CycleProduct.lean` | Satz 91: entlang einer Bahn, die nie unter μ fällt, gilt 2^k·T^k(n)·μ^O ≤ n·(3μ+1)^O; für einen Zyklus mit Minimum μ also 2^p·μ^O ≤ (3μ+1)^O. Elementar, ohne Block-Zerlegung. |
+| `../lean-mathlib/CollatzM/CycleDirect.lean` | Satz 92 (mit Mathlib): aus Satz 91 folgt p·log2 − O·log3 ≤ O/(3μ). Axiomfrei: 3μ ≤ O·(3^O+1). Bedingt auf das Rhin-Axiom: 3μ < O·e^{13.3(0.46057+log O)}. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
