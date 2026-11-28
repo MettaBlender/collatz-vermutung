@@ -1280,6 +1280,22 @@ theorem cycle_ratio_gt_logb (O L : ℕ) (hO : 1 ≤ O) (h : 3 ^ O &lt; 2 ^ L) :
     ((L : ℝ) / O - Real.logb 2 3) * Real.log 2 &lt; 1 / μ</pre>
   </div>
 
+  <div class="theorem" style="border-left-color:#c77700">
+    <h4>Satz 89 (BEDINGT auf ein zitiertes Axiom): Das Zyklus-Minimum ist polynomial in O beschränkt</h4>
+    <p><strong>Achtung: Dieser Satz ist nicht axiomfrei.</strong> Er benutzt als einziges zusätzliches Axiom <code>rhin_simons_de_weger</code>, eine wörtlich übernommene, publizierte Schranke: L. Simons, B. de Weger, <em>Theoretical and computational bounds for m-cycles of the 3n+1 problem</em>, Acta Arith. 117 (2005), Lemma 12, bewiesen dort mit der Proposition auf S. 160 von G. Rhin, <em>Approximants de Padé et mesures effectives d'irrationalité</em>, Progress in Math. 71 (1987). In unserer Notation:
+    $$L \ln 2 - O \ln 3 &gt; e^{-13.3\,(0.46057 + \ln O)} \quad\text{falls } 3^O &lt; 2^L.$$</p>
+    <p>Zusammen mit Satz 88 ($L\ln 2 - O\ln 3 &lt; O/\mu$) folgt für jeden $k$-Block-Zyklus
+    $$\mu &lt; O \cdot e^{13.3\,(0.46057+\ln O)} \approx 458 \cdot O^{14.3}.$$
+    Ein Zyklus mit $O$ ungeraden Schritten hat also ein Minimum, das höchstens polynomial in $O$ wächst. Zyklen ganz auszuschliessen braucht weiterhin zusätzlich eine untere Schranke für $\mu$ (wie bei Simons–de Weger aus Rechnungen); das ist hier nicht enthalten.</p>
+    <pre class="lean">axiom rhin_simons_de_weger (O L : ℕ) (hO : 1 ≤ O) (hpos : 3 ^ O &lt; 2 ^ L) :
+    Real.exp (-(133 / 10 : ℝ) * (46057 / 100000 + Real.log O))
+      &lt; (L : ℝ) * Real.log 2 - O * Real.log 3
+
+theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 ≤ μ)
+    (hpos : 3 ^ O &lt; 2 ^ L) (h : 2 ^ L * μ ^ k &lt; 3 ^ O * (μ + 1) ^ k) :
+    (μ : ℝ) &lt; O * Real.exp ((133 / 10 : ℝ) * (46057 / 100000 + Real.log O))</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1343,7 +1359,7 @@ theorem cycle_ratio_gt_logb (O L : ℕ) (hO : 1 ≤ O) (h : 3 ^ O &lt; 2 ^ L) :
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 88, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 89, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
