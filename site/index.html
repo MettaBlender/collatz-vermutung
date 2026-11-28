@@ -1306,6 +1306,26 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     (μ : ℝ) &lt; O * ((3 : ℝ) ^ O + 1)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 91: Die Zyklus-Ungleichung direkt für die Collatz-Abbildung</h4>
+    <p>Ein ungerader Schritt macht aus $x$ den Wert $(3x+1)/2$. Ist $x \ge \mu$, so gilt $(3x+1)\,\mu \le x\,(3\mu+1)$. Entlang von $k$ Schritten mit $O$ ungeraden Gliedern, die alle $\ge \mu$ sind, folgt
+    $$2^k \cdot T^k(n) \cdot \mu^O \le n \cdot (3\mu+1)^O.$$
+    Für einen Zyklus $T^p(n) = n$ mit Minimum $\mu = n$ ergibt das $2^p \mu^O \le (3\mu+1)^O$. Anders als Satz 77b braucht das keine Zerlegung in Blöcke.</p>
+    <pre class="lean">theorem cycle_product_bound {n p : Nat} (hc : Titer p n = n) (hmin : ∀ j, n ≤ Titer j n)
+    (h0 : 0 &lt; n) :
+    2 ^ p * n ^ oddsT p n ≤ (3 * n + 1) ^ oddsT p n</pre>
+  </div>
+
+  <div class="theorem">
+    <h4>Satz 92 (Mathlib): Direkte Schranke für das Minimum jedes Zyklus</h4>
+    <p>Aus Satz 91 folgt $p \ln 2 - O \ln 3 \le O/(3\mu)$. Zusammen mit $3^O &lt; 2^p$ (Satz <code>cycle_three_pow_lt</code>) und der unteren Schranke aus Satz 90 gilt <strong>axiomfrei</strong>
+    $$3\mu \le O\,(3^O + 1),$$
+    und <strong>bedingt auf das Rhin-Axiom</strong> (siehe Satz 89) $3\mu &lt; O\,e^{13.3(0.46057+\ln O)}$. Das ist um den Faktor 3 schärfer als Satz 89/90 und gilt für jeden Collatz-Zyklus, ohne Block-Zerlegung.</p>
+    <pre class="lean">theorem cycle_min_direct (O p μ : ℕ) (hμ : 1 ≤ μ) (hpos : 3 ^ O &lt; 2 ^ p)
+    (h : 2 ^ p * μ ^ O ≤ (3 * μ + 1) ^ O) :
+    3 * (μ : ℝ) ≤ O * ((3 : ℝ) ^ O + 1)</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1369,7 +1389,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 90, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 92, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
