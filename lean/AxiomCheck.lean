@@ -199,3 +199,6 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.orbit_square_identity
 #print axioms Collatz.cycle_square_identity
 #print axioms Collatz.cycle_square_gt
+#print axioms Collatz.orbit_master
+#print axioms Collatz.cycle_master
+#print axioms Collatz.cycle_power_moment
