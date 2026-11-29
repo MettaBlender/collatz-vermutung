@@ -1376,6 +1376,16 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
       = 2 ^ d * orbitSumT (fun x => x ^ d) p n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 98: Gleichgewicht zwischen geraden und ungeraden Zyklus-Elementen</h4>
+    <p>Liegen alle Elemente eines Zyklus der Länge $p$ in $[\mu, M]$, so gilt $S_O \ge O\mu$ und $S_E \le (p-O)M$. Mit Satz 95 ($S_E = S_O + O$) folgt
+    $$O\,(\mu + 1) \le (p - O)\, M.$$
+    Je kleiner das Verhältnis $M/\mu$, desto mehr gerade Schritte braucht der Zyklus. Ehrlich: Mit den bekannten Schranken für $M/\mu$ schliesst das allein keinen Zyklus aus.</p>
+    <pre class="lean">theorem cycle_balance {n p μ M : Nat} (hc : Titer p n = n)
+    (hlo : ∀ j, j &lt; p → μ ≤ Titer j n) (hhi : ∀ j, j &lt; p → Titer j n ≤ M) :
+    oddsT p n * (μ + 1) + oddsT p n * M ≤ p * M</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1439,7 +1449,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 97, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 98, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
