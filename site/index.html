@@ -1433,6 +1433,16 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
       = orbitSumT (fun x => if x % 3 = 1 then 1 else 0) p n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 104: Bilanz mod 8</h4>
+    <p>Verschiebungs-Invarianz (Satz 103) mit $g(x) = [x \equiv 0 \ (4)]$: Es ist $T(x) \equiv 0 \pmod 4$ genau dann, wenn $x \equiv 0$ oder $x \equiv 5 \pmod 8$. Andererseits zerfällt $x \equiv 0 \pmod 4$ in die Klassen $0$ und $4 \pmod 8$. In jedem Zyklus gilt deshalb
+    $$\#\{x \equiv 4 \ (8)\} = \#\{x \equiv 5 \ (8)\}.$$
+    Das ist die nächste Stufe nach Satz 102: Glieder mit genau zwei Faktoren 2 sind genauso häufig wie ungerade Glieder, nach denen mindestens zwei Halbierungen folgen. Ehrlich: Auch das ist eine erfüllbare Zählidentität, kein Ausschluss.</p>
+    <pre class="lean">theorem cycle_mod8_balance {n p : Nat} (hc : Titer p n = n) :
+    orbitSumT (fun x => if x % 8 = 4 then 1 else 0) p n
+      = orbitSumT (fun x => if x % 8 = 5 then 1 else 0) p n</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1496,7 +1506,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 103, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 104, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

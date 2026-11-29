@@ -95,6 +95,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleWindow.lean` | Satz 101: Fenster-Ungleichung: jedes Fenster von w Schritten eines T-Zyklus mit o ungeraden Schritten erfüllt 3^o·2^O ≤ 2^w·2^p, also 3^o ≤ 2^(w+E) (lokale Dichteschranke); dazu das Wachstums-Lemma 3^o·x ≤ 2^w·T^w(x) für alle Bahnen. |
 | `Collatz/CycleMod4Balance.lean` | Satz 102: Paritätswechsel-Bilanz: für jedes Bahnstück #{≡1 mod 4} + [Ende ungerade] = #{≡2 mod 4} + [Start ungerade]; in jedem T-Zyklus gibt es gleich viele Glieder ≡ 1 wie ≡ 2 (mod 4). |
 | `Collatz/CycleShift.lean` | Satz 103: Verschiebungs-Invarianz Σg(T x) + g(x_0) = Σg(x) + g(x_k) für jede Funktion g; im Zyklus #{≡2 mod 6} = #{≡1 mod 3} (da T(x) ≡ 1 mod 3 ⇔ x ≡ 2 mod 6). |
+| `Collatz/CycleMod8Balance.lean` | Satz 104: im Zyklus #{≡4 mod 8} = #{≡5 mod 8} (T(x) ≡ 0 mod 4 ⇔ x ≡ 0 oder 5 mod 8); dazu Additivität der Bahnsummen. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
