@@ -1355,6 +1355,15 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     sumEvenT p n = sumOddT p n + oddsT p n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 96: Quadratsummen-Identität für T-Zyklen</h4>
+    <p>Mit $Q_E$ und $Q_O$ für die Summen der Quadrate der geraden bzw. ungeraden Bahnelemente folgt aus $4T(n)^2 = n^2$ bzw. $4T(n)^2 = 9n^2 + 6n + 1$ durch Teleskopieren exakt
+    $$3Q_E + 4\,T^k(n)^2 = 5Q_O + 6S_O + O_k(n) + 4n^2.$$
+    In jedem Zyklus gilt daher $3Q_E = 5Q_O + 6S_O + O$. Zusammen mit Satz 95 sind das zwei unabhängige exakte Momenten-Bedingungen. Ehrlich: Auch sie schliessen allein noch keinen Zyklus aus.</p>
+    <pre class="lean">theorem cycle_square_identity {n p : Nat} (hc : Titer p n = n) :
+    3 * sqEvenT p n = 5 * sqOddT p n + 6 * sumOddT p n + oddsT p n</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1418,7 +1427,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 95, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 96, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

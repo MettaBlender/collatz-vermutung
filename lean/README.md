@@ -87,6 +87,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleSandwich.lean` | Satz 93: untere Böhm–Sontacchi-Schranke c_k(n) + 2^O ≥ 3^O; für jeden Zyklus 3^O·(n+1) ≤ 2^p·n + 2^O. Mit Satz 91 ein Sandwich, das allein aber keinen Zyklus ausschliesst. |
 | `Collatz/CycleUpper.lean` | Satz 94: obere Böhm–Sontacchi-Schranke c_k(n)·2^O + 2^k·2^O ≤ 2^k·3^O; für jedes Element n eines Zyklus (auch das Maximum) 2^O·(2^p − 3^O)·n ≤ 2^p·(3^O − 2^O). |
 | `Collatz/CycleSum.lean` | Satz 95: Summen-Identität S_E(k,n) + 2·T^k(n) = S_O(k,n) + O_k(n) + 2n für jede Bahn; in jedem T-Zyklus Summe der geraden Elemente = Summe der ungeraden + deren Anzahl. |
+| `Collatz/CycleSquares.lean` | Satz 96: Quadratsummen-Identität 3·Q_E + 4·T^k(n)² = 5·Q_O + 6·S_O + O + 4n² für jede Bahn; in jedem T-Zyklus 3·Q_E = 5·Q_O + 6·S_O + O. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
