@@ -94,3 +94,4 @@ import Collatz.CycleSandwich
 import Collatz.CycleUpper
 import Collatz.CycleSum
 import Collatz.CycleSquares
+import Collatz.CycleMoments
