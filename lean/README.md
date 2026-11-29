@@ -90,6 +90,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleSquares.lean` | Satz 96: Quadratsummen-Identität 3·Q_E + 4·T^k(n)² = 5·Q_O + 6·S_O + O + 4n² für jede Bahn; in jedem T-Zyklus 3·Q_E = 5·Q_O + 6·S_O + O. |
 | `Collatz/CycleMoments.lean` | Satz 97: Master-Momenten-Identität: für jedes f und jeden T-Zyklus Σ F(n_j) = Σ f(2n_j) mit F(x) = f(x) (gerade) bzw. f(3x+1) (ungerade); Potenz-Momente Σ_gerade n^d + Σ_ungerade (3n+1)^d = 2^d Σ n^d für alle d (verallgemeinert Sätze 95, 96). |
 | `Collatz/CycleBalance.lean` | Satz 98: Gleichgewicht: in jedem T-Zyklus mit Elementen in [μ, M] gilt O·(μ+1) ≤ (p − O)·M (aus Satz 95 mit S_O ≥ O·μ und S_E ≤ E·M). |
+| `Collatz/CycleRatio.lean` | Satz 99: Spreizung: für je zwei Elemente a, b eines T-Zyklus mit O ≥ 1 gilt 2^O·a ≤ 2^p·b, also max/min ≤ 2^E (E = Anzahl gerader Schritte); dazu Rotationsinvarianz von O. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |

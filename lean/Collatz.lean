@@ -96,3 +96,4 @@ import Collatz.CycleSum
 import Collatz.CycleSquares
 import Collatz.CycleMoments
 import Collatz.CycleBalance
+import Collatz.CycleRatio
