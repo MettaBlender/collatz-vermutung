@@ -208,3 +208,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.cycle_rot
 #print axioms Collatz.ratio_core
 #print axioms Collatz.cycle_ratio
+#print axioms Collatz.odd_run_growth
+#print axioms Collatz.cycle_odd_run
