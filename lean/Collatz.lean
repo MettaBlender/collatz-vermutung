@@ -102,3 +102,4 @@ import Collatz.CycleWindow
 import Collatz.CycleMod4Balance
 import Collatz.CycleShift
 import Collatz.CycleMod8Balance
+import Collatz.CycleFlow
