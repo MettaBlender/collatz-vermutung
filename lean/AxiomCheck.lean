@@ -222,3 +222,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.orbitSumT_add
 #print axioms Collatz.T_mod4_zero
 #print axioms Collatz.cycle_mod8_balance
+#print axioms Collatz.cycle_flow
+#print axioms Collatz.T_flow_point
