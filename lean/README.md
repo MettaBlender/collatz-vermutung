@@ -92,6 +92,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleBalance.lean` | Satz 98: Gleichgewicht: in jedem T-Zyklus mit Elementen in [μ, M] gilt O·(μ+1) ≤ (p − O)·M (aus Satz 95 mit S_O ≥ O·μ und S_E ≤ E·M). |
 | `Collatz/CycleRatio.lean` | Satz 99: Spreizung: für je zwei Elemente a, b eines T-Zyklus mit O ≥ 1 gilt 2^O·a ≤ 2^p·b, also max/min ≤ 2^E (E = Anzahl gerader Schritte); dazu Rotationsinvarianz von O. |
 | `Collatz/CycleRun.lean` | Satz 100: Ein Lauf von r aufeinanderfolgenden ungeraden Elementen in einem T-Zyklus erfüllt 3^r·2^O ≤ 2^r·2^p, d. h. (3/2)^r ≤ 2^E, also r ≤ ≈1.71·E. |
+| `Collatz/CycleWindow.lean` | Satz 101: Fenster-Ungleichung: jedes Fenster von w Schritten eines T-Zyklus mit o ungeraden Schritten erfüllt 3^o·2^O ≤ 2^w·2^p, also 3^o ≤ 2^(w+E) (lokale Dichteschranke); dazu das Wachstums-Lemma 3^o·x ≤ 2^w·T^w(x) für alle Bahnen. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |

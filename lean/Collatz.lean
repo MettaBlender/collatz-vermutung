@@ -98,3 +98,4 @@ import Collatz.CycleMoments
 import Collatz.CycleBalance
 import Collatz.CycleRatio
 import Collatz.CycleRun
+import Collatz.CycleWindow
