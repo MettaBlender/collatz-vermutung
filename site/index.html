@@ -1471,6 +1471,15 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
       + (if n % 2 ^ j = r then 1 else 0)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 107: Die 2-adische Barriere</h4>
+    <p>Warum die Restklassen-Bilanzen (Sätze 102 bis 106) allein nie einen Zyklus ausschliessen: Die 2-adische Zahl $-1 = \ldots 1111_2$ ist ein Fixpunkt von $T$, denn $(3 \cdot (-1) + 1)/2 = -1$. In natürlichen Zahlen sieht man das auf jeder Stufe:
+    $$x \equiv -1 \pmod{2^{k+1}} \implies x \text{ ungerade und } T(x) \equiv -1 \pmod{2^k}.$$
+    Die Restklasse von $-1$ bildet also auf jeder Stufe einen konsistenten Pseudo-Zyklus, der alle Fluss- und Bilanzgleichungen erfüllt. Ausgeschlossen wird er erst durch eine Grössenbedingung: Er besteht nur aus ungeraden Schritten, ein echter Zyklus braucht aber $2^p > 3^O$. Ein Beweis der Zyklus-Freiheit muss deshalb 2-adische Information mit archimedischer Grösseninformation (Logarithmen, Baker-Theorie) verbinden.</p>
+    <pre class="lean">theorem neg_one_class (k x : Nat) (hx : x % 2 ^ (k + 1) = 2 ^ (k + 1) - 1) :
+    x % 2 = 1 ∧ T x % 2 ^ k = 2 ^ k - 1</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1534,7 +1543,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 106, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 107, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

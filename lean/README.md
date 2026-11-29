@@ -98,6 +98,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleMod8Balance.lean` | Satz 104: im Zyklus #{≡4 mod 8} = #{≡5 mod 8} (T(x) ≡ 0 mod 4 ⇔ x ≡ 0 oder 5 mod 8); dazu Additivität der Bahnsummen. |
 | `Collatz/CycleFlow.lean` | Satz 105: Fluss-Bilanz mod 2^(k+1) für alle k: im Zyklus #{≡r}+#{≡r+2^k} = #{≡2r}+#{≡s} mit 3s+1 ≡ 2r (Urbild-Zerlegung, 3 invertierbar mod 2^k). |
 | `Collatz/OrbitFlow.lean` | Satz 106: Fluss-Bilanz mod 2^(j+1) für jedes Bahnstück, exakt bis auf die zwei Randglieder (Abweichung ≤ 1, auch für divergente Bahnen). |
+| `Collatz/TwoAdicBarrier.lean` | Satz 107: 2-adische Barriere: x ≡ −1 mod 2^(k+1) ⇒ x ungerade und T x ≡ −1 mod 2^k. Der 2-adische Fixpunkt −1 erfüllt alle Restklassen-Bilanzen; Zyklus-Ausschluss braucht Grösseninformation. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |

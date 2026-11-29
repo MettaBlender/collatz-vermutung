@@ -104,3 +104,4 @@ import Collatz.CycleShift
 import Collatz.CycleMod8Balance
 import Collatz.CycleFlow
 import Collatz.OrbitFlow
+import Collatz.TwoAdicBarrier
