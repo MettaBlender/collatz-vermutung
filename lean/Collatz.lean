@@ -109,3 +109,4 @@ import Collatz.BarrierRun
 import Collatz.WindowMean
 import Collatz.WindowPigeon
 import Collatz.PlusOneGrowth
+import Collatz.MaxPrefix
