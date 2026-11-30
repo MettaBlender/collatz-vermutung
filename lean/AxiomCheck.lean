@@ -248,3 +248,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.falling_window
 #print axioms Collatz.rising_window
 #print axioms Collatz.cycle_pinned
+#print axioms Collatz.window_upper_strict
+#print axioms Collatz.descent_threshold
