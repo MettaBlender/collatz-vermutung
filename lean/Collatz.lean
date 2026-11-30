@@ -115,3 +115,4 @@ import Collatz.CyclePrefixSandwich
 import Collatz.MinSuffix
 import Collatz.ExtremeWindows
 import Collatz.WindowDichotomy
+import Collatz.CyclePinned
