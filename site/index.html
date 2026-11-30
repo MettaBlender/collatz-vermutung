@@ -1580,6 +1580,16 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     3 ^ oddsT p x ≤ 2 ^ p ∧ 2 ^ p ≤ 2 * 3 ^ oddsT p x</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 119: Explizite Absinkschwelle</h4>
+    <p>Für jedes $x$ und jedes Fenster mit $o$ ungeraden und $e$ geraden Schritten gilt das Sandwich
+    $$3^o x \le 2^w\, T^w(x) < 3^o (x + 2^e).$$
+    Daraus folgt: Ist $3^o(x + 2^e) \le 2^w x$, so gilt $T^w(x) < x$. Da der Paritätsvektor nur von $x \bmod 2^w$ abhängt (Terras), sinkt in jeder Restklasse mit $3^o < 2^w$ jede Zahl ab $x \ge 3^o 2^e/(2^w - 3^o)$ unter ihren Start. Ehrlich: Die Ausnahmeklassen mit $3^o > 2^w$ bleiben offen.</p>
+    <pre class="lean">theorem descent_threshold {w x : Nat}
+    (h : 3 ^ oddsT w x * (x + 2 ^ (w - oddsT w x)) ≤ 2 ^ w * x) :
+    Titer w x &lt; x</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1643,7 +1653,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 118, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 119, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
