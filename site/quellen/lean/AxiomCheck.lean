@@ -237,3 +237,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.max_first_even
 #print axioms Collatz.affine_upper
 #print axioms Collatz.min_prefix
+#print axioms Collatz.cycle_max_bound
+#print axioms Collatz.cycle_affine_bound
