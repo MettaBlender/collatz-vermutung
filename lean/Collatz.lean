@@ -110,3 +110,4 @@ import Collatz.WindowMean
 import Collatz.WindowPigeon
 import Collatz.PlusOneGrowth
 import Collatz.MaxPrefix
+import Collatz.MinPrefix
