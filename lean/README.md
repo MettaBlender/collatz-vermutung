@@ -106,6 +106,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/MaxPrefix.lean` | Satz 112: Ist n ≥ 1 Maximum seiner Vorwärtsbahn, gilt 3^(oddsT w n) ≤ 2^w für jedes w; insbesondere ist n gerade. |
 | `Collatz/MinPrefix.lean` | Satz 113: 2^w·(T^w x + 1) ≤ 3^o·(x + 2^e) für alle x, w (o ungerade, e gerade Schritte); am Bahnminimum μ: 2^w·(μ+1) ≤ 3^o·(μ+2^e), Spiegel zu Satz 112. |
 | `Collatz/CyclePrefixSandwich.lean` | Satz 114: Zyklus-Sandwich 3^O ≤ 2^p (vom Maximum) und 2^p·(x+1) ≤ 3^O·(x+2^E) für jedes Zyklusglied x, am schärfsten beim Maximum. |
+| `Collatz/MinSuffix.lean` | Satz 115: Suffix-Bedingungen: jedes Fenster, das am Zyklusminimum endet, hat 3^o ≤ 2^w; Fenster, die am Maximum enden, erfüllen 2^w·(M+1) ≤ 3^o·(M+2^e). |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
