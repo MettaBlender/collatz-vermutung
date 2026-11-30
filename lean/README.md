@@ -102,6 +102,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/BarrierRun.lean` | Satz 108: x ≡ −1 mod 2^r ⇒ r ungerade Schritte; liegt ein Zyklusglied in dieser Klasse, gilt 3^r·2^O ≤ 2^r·2^p, d. h. (3/2)^r ≤ 2^E. Erste Kombination von 2-adischer und archimedischer Information. |
 | `Collatz/WindowMean.lean` | Satz 109: Fenster-Mittel: Σ über alle Zyklusglieder von oddsT w x = w·O für jedes w (jeder ungerade Schritt wird w-mal gezählt). |
 | `Collatz/WindowPigeon.lean` | Satz 110: Schubfach für Fenster: im Zyklus gibt es für jedes w ein Fenster mit w·O ≤ p·o_w, das zugleich 3^(o_w)·2^O ≤ 2^w·2^p erfüllt, und eines mit p·o_w ≤ w·O. |
+| `Collatz/PlusOneGrowth.lean` | Satz 111: Plus-Eins-Wachstum 2^o·(T^w x + 1) ≤ 3^o·(x + 1) für alle x, w; im Zyklus 2^O·(T^j n + 1) ≤ 3^O·(n + 1), also Max + 1 ≤ (3/2)^O·(Min + 1). |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
