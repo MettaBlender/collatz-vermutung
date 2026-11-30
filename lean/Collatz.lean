@@ -107,3 +107,4 @@ import Collatz.OrbitFlow
 import Collatz.TwoAdicBarrier
 import Collatz.BarrierRun
 import Collatz.WindowMean
+import Collatz.WindowPigeon

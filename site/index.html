@@ -1499,6 +1499,17 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     orbitSumT (fun x => oddsT w x) p n = w * oddsT p n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 110: Schubfach für Fenster im Zyklus</h4>
+    <p>Aus dem exakten Mittel (Satz 109) folgt per Schubfach: In jedem Zyklus der Länge $p \ge 1$ mit $O \ge 1$ gibt es für jede Fensterlänge $w$ einen Startpunkt $x$ mit
+    $$w \cdot O \le p \cdot o_w(x) \quad\text{und zugleich}\quad 3^{o_w(x)} \cdot 2^O \le 2^w \cdot 2^p,$$
+    sowie einen Startpunkt $y$ mit $p \cdot o_w(y) \le w \cdot O$. Das verbindet zum ersten Mal die exakte Zählidentität mit der archimedischen Grössenbedingung im selben Fenster. Ehrlich: ein Werkzeug, kein Ausschluss.</p>
+    <pre class="lean">theorem cycle_window_above {n p : Nat} (hc : Titer p n = n) (hp : 1 ≤ p)
+    (hO : 1 ≤ oddsT p n) (w : Nat) :
+    ∃ i, i &lt; p ∧ w * oddsT p n ≤ p * oddsT w (Titer i n) ∧
+      3 ^ oddsT w (Titer i n) * 2 ^ oddsT p n ≤ 2 ^ w * 2 ^ p</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1562,7 +1573,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 109, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 110, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
