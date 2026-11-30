@@ -113,3 +113,4 @@ import Collatz.MaxPrefix
 import Collatz.MinPrefix
 import Collatz.CyclePrefixSandwich
 import Collatz.MinSuffix
+import Collatz.ExtremeWindows

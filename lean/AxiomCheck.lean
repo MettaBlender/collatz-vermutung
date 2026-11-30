@@ -242,3 +242,6 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.min_suffix
 #print axioms Collatz.cycle_min_suffix
 #print axioms Collatz.max_suffix
+#print axioms Collatz.descent_window
+#print axioms Collatz.ascent_window
+#print axioms Collatz.spread_split
