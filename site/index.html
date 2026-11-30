@@ -1490,6 +1490,15 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     3 ^ r * 2 ^ oddsT p n ≤ 2 ^ r * 2 ^ p</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 109: Fenster-Mittel im Zyklus</h4>
+    <p>Für ein Fenster der Länge $w$ zählt $o_w(x)$ die ungeraden Schritte unter $x, T(x), \dots, T^{w-1}(x)$. Summiert über alle $p$ Startpunkte eines Zyklus wird jeder ungerade Schritt genau $w$-mal gezählt:
+    $$\sum_{x \in \text{Zyklus}} o_w(x) = w \cdot O \quad \text{für jedes } w.$$
+    Im Mittel enthält ein Fenster also genau $wO/p$ ungerade Schritte, und nach Satz 101 gilt für jedes einzelne Fenster $3^{o_w(x)} \cdot 2^O \le 2^w \cdot 2^p$. Ehrlich: eine exakte Zählidentität, kein Ausschluss.</p>
+    <pre class="lean">theorem cycle_window_mean {n p : Nat} (hc : Titer p n = n) : ∀ w,
+    orbitSumT (fun x => oddsT w x) p n = w * oddsT p n</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
