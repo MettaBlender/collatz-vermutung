@@ -261,3 +261,4 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.cycle_odds_pos
 #print axioms Collatz.cycle_no_multiple_of_three
 #print axioms Collatz.cycle_min_pred
+#print axioms Collatz.cycle_min_pred2
