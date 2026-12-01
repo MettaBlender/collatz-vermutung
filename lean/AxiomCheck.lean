@@ -252,3 +252,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.descent_threshold
 #print axioms Collatz.eventual_descent
 #print axioms Collatz.large_descent
+#print axioms Collatz.descent_contracting
+#print axioms Collatz.sign_determined
