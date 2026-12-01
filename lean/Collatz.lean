@@ -125,3 +125,4 @@ import Collatz.CycleBracket
 import Collatz.CycleNoThree
 import Collatz.CycleMinPred
 import Collatz.CycleMinPred2
+import Collatz.CycleMinMod16
