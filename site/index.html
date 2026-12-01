@@ -1600,6 +1600,16 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     Titer w x &lt; x</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 121: Der Paritätsvektor bestimmt das Vorzeichen</h4>
+    <p>Sinkt ein Fenster, $T^w(x) < x$, so ist es kontrahierend: $3^o < 2^w$. Ab $x \ge 3^o\, 2^{w-o}$ gilt auch die Umkehrung, also
+    $$T^w(x) < x \iff 3^o < 2^w.$$
+    Für grosse Startwerte entscheidet allein die Anzahl der ungeraden Schritte im Fenster, ob die Bahn fällt oder steigt. Ehrlich: Das verschiebt das Problem nur auf die Frage, welche Paritätsvektoren eine Bahn tatsächlich durchläuft.</p>
+    <pre class="lean">theorem sign_determined {w x : Nat}
+    (hx : 3 ^ oddsT w x * 2 ^ (w - oddsT w x) ≤ x) :
+    Titer w x &lt; x ↔ 3 ^ oddsT w x &lt; 2 ^ w</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1663,7 +1673,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 120, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 121, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
