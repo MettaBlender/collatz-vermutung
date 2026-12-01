@@ -119,3 +119,6 @@ import Collatz.CyclePinned
 import Collatz.DescentThreshold
 import Collatz.EventualDescent
 import Collatz.SignDetermined
+import Collatz.CycleBelowThreshold
+import Collatz.CycleSharpBound
+import Collatz.CycleBracket

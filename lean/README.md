@@ -113,6 +113,9 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/DescentThreshold.lean` | Satz 119: Fenster-Sandwich 3^o·x ≤ 2^w·T^w x < 3^o·(x+2^e) und explizite Absinkschwelle: 3^o(x+2^e) ≤ 2^w·x ⇒ T^w x < x. |
 | `Collatz/EventualDescent.lean` | Satz 120: Absinkgarantie für kontrahierende Fenster: 3^o < 2^w und x ≥ 3^o·2^(w-o) ⇒ T^w x < x (allgemeiner 3^o·2^e ≤ (2^w−3^o)·x). |
 | `Collatz/SignDetermined.lean` | Satz 121: Der Paritätsvektor bestimmt das Vorzeichen: T^w x < x ⇒ 3^o < 2^w (immer), und für x ≥ 3^o·2^(w-o) gilt T^w x < x ⇔ 3^o < 2^w. |
+| `Collatz/CycleBelowThreshold.lean` | Satz 122: Jedes Zyklenglied x ≥ 1 (Länge p ≥ 1, O ungerade Schritte) erfüllt x < 3^O·2^(p−O); dazu 3^O ≠ 2^p. |
+| `Collatz/CycleSharpBound.lean` | Satz 123: Scharfe Zyklenschranke: Ist 2^p = 3^O + d, so gilt für jedes Zyklenglied d·x + 2^p ≤ 3^O·2^(p−O). |
+| `Collatz/CycleBracket.lean` | Satz 124: Zweiseitige Zyklenklammer: Jedes Zyklenglied x_j erfüllt 3^O − 2^O ≤ d·x_j und d·x_j + 2^p ≤ 3^O·2^(p−O) (d = 2^p − 3^O). |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
