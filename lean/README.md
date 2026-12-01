@@ -119,6 +119,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleNoThree.lean` | Satz 125: Kein Glied eines positiven Zyklus ist durch 3 teilbar (jeder solche Zyklus hat mindestens einen ungeraden Schritt). |
 | `Collatz/CycleMinPred.lean` | Satz 126: Das Glied vor dem Zyklenminimum m ist genau 2m (der Schritt davor ist immer ein Halbierungsschritt). |
 | `Collatz/CycleMinPred2.lean` | Satz 127: Das Glied zwei Schritte vor dem Zyklenminimum m ist 4m oder die ungerade Zahl (4m−1)/3; letzteres nur bei m ≡ 1 (mod 3). |
+| `Collatz/CycleMinMod16.lean` | Satz 128: Das Minimum m ≥ 2 einer Bahn (z. B. eines Zyklus) erfüllt m ≡ 3 (mod 4) und m ≢ 3 (mod 16), also m ≡ 7, 11 oder 15 (mod 16). |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
