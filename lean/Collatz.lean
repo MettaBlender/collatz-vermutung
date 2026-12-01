@@ -120,3 +120,4 @@ import Collatz.DescentThreshold
 import Collatz.EventualDescent
 import Collatz.SignDetermined
 import Collatz.CycleBelowThreshold
+import Collatz.CycleSharpBound
