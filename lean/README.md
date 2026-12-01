@@ -111,6 +111,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/WindowDichotomy.lean` | Satz 117: Vorzeichen-Dichotomie: fallendes Fenster ⇒ 3^o ≤ 2^w; steigendes Fenster mit Start x ≥ 2^e ⇒ 2^w ≤ 2·3^o. |
 | `Collatz/CyclePinned.lean` | Satz 118: Zyklus mit einem Glied x ≥ 2^E hat 3^O ≤ 2^p ≤ 2·3^O, die Länge p ist durch O festgelegt. |
 | `Collatz/DescentThreshold.lean` | Satz 119: Fenster-Sandwich 3^o·x ≤ 2^w·T^w x < 3^o·(x+2^e) und explizite Absinkschwelle: 3^o(x+2^e) ≤ 2^w·x ⇒ T^w x < x. |
+| `Collatz/EventualDescent.lean` | Satz 120: Absinkgarantie für kontrahierende Fenster: 3^o < 2^w und x ≥ 3^o·2^(w-o) ⇒ T^w x < x (allgemeiner 3^o·2^e ≤ (2^w−3^o)·x). |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |

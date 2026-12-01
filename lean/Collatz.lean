@@ -117,3 +117,4 @@ import Collatz.ExtremeWindows
 import Collatz.WindowDichotomy
 import Collatz.CyclePinned
 import Collatz.DescentThreshold
+import Collatz.EventualDescent
