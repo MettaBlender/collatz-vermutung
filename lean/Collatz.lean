@@ -127,3 +127,4 @@ import Collatz.CycleMinPred
 import Collatz.CycleMinPred2
 import Collatz.CycleMinMod16
 import Collatz.CycleMinRise
+import Collatz.CycleMinMod32
