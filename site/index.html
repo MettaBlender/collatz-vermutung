@@ -1693,6 +1693,14 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
       (m % 32 = 7 ∨ m % 32 = 15 ∨ m % 32 = 27 ∨ m % 32 = 31)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 132: Ein allgemeines Restklassen-Kriterium für Bahnminima</h4>
+    <p>Sei $r$ ein Rest modulo $2^k$ mit $o$ ungeraden Schritten unter den ersten $k$. Gilt $3^o &lt; 2^k$ und $T^k(r) &lt; r$, so ist <em>keine</em> Zahl $m \equiv r \pmod{2^k}$ ein Bahnminimum, also auch kein Zyklenminimum. Beweis: Für $m = r + 2^k a$ gilt nach Terras' affiner Formel $T^k(m) = T^k(r) + 3^o a &lt; r + 2^k a = m$. Das macht die Sätze 128 bis 131 zu Einzelfällen und verwandelt jede Restklassen-Ausschliessung in eine Prüfung an einem einzigen Vertreter, gültig für unendlich viele Zahlen. Ehrlich: Über Klassen, deren Vertreter selbst nicht fällt (etwa $27 \bmod 128$), sagt das Kriterium nichts.</p>
+    <pre class="lean">theorem min_residue_criterion {m k r : Nat} (hr : m % 2 ^ k = r)
+    (h3 : 3 ^ oddsT k r &lt; 2 ^ k) (hdrop : Titer k r &lt; r)
+    (hmin : ∀ j, m ≤ Titer j m) : False</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1756,7 +1764,7 @@ theorem cycle_min_poly (O L k μ : ℕ) (hO : 1 ≤ O) (hk : k ≤ O) (hμ : 1 �
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 131, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 132, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

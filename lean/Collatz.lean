@@ -129,3 +129,4 @@ import Collatz.CycleMinMod16
 import Collatz.CycleMinRise
 import Collatz.CycleMinMod32
 import Collatz.CycleMinMod128
+import Collatz.MinResidueCriterion
