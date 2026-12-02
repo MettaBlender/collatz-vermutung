@@ -281,3 +281,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.smallest_rep_sharp
 #print axioms Collatz.cycle_below_two_pow
 #print axioms Collatz.cycle_strong_below
+#print axioms Collatz.power_gap_five
+#print axioms Collatz.smallest_rep_small_odds
