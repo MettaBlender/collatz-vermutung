@@ -1740,6 +1740,13 @@ theorem smallest_rep_sharp {E O : Nat} (hgap : 2 * (2 ^ (E + O) - 3 ^ O) &lt; 2 
     ∃ n, 2 ^ (E + O) ≤ n ∧ oddsT (E + O) n = O ∧ n ≤ Titer (E + O) n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 137: Zyklen im stark kontrahierenden Bereich liegen unter $2^p$</h4>
+    <p>Ist $T^p(x) = x$ mit $O$ ungeraden Schritten und $2 \cdot 3^O \le 2^p$ (allgemeiner: unter der diophantischen Bedingung von Satz 135), so ist $x &lt; 2^p$, denn sonst würde $x$ nach Satz 135 nach $p$ Schritten fallen. Das ist um den Faktor $(3/2)^O$ schärfer als Satz 122 ($x &lt; 3^O 2^{p-O}$). Ehrlich: kein Zyklenausschluss. Die dreifache triviale Runde $1 \to 2 \to 1 \to 2 \to 1 \to 2$ ($p = 6$, $O = 3$, $2 \cdot 27 \le 64$) erfüllt die Voraussetzung.</p>
+    <pre class="lean">theorem cycle_strong_below {x p : Nat} (hc : Titer p x = x)
+    (h3 : 2 * 3 ^ oddsT p x ≤ 2 ^ p) : x &lt; 2 ^ p</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1803,7 +1810,7 @@ theorem smallest_rep_sharp {E O : Nat} (hgap : 2 * (2 ^ (E + O) - 3 ^ O) &lt; 2 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 136, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 137, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
