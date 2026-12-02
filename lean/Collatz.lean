@@ -131,3 +131,4 @@ import Collatz.CycleMinMod32
 import Collatz.CycleMinMod128
 import Collatz.MinResidueCriterion
 import Collatz.MaxResidueCriterion
+import Collatz.ExtremeBounds
