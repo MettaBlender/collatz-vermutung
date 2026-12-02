@@ -140,3 +140,4 @@ import Collatz.MinPrefixDichotomy
 import Collatz.PowerGap13
 import Collatz.PowerGap269
 import Collatz.StoppingAgree22
+import Collatz.PowerGap72023

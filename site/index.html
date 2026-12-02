@@ -1798,6 +1798,17 @@ theorem min_windows_upto22 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     (hk : k ≤ 22) (hm : 2 ^ 22 ≤ m) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 143: Lücke 72023 und Stoppzeit-Gleichheit bis Länge 44</h4>
+    <p>Nächste Stufe der Lückenleiter: Ist $k \ge 17$ und $3^O &lt; 2^k$, so ist $2^k - 3^O \ge 72023$ (scharf bei $2^{17} - 3^{10}$). Beweis über Restklassen modulo $2^{17} \cdot 17 \cdot 257 \cdot 65537$, wo $3$ die Ordnung $65536$ hat. Ein Trick macht die Prüfung klein: Wäre $2^k = 3^O + d$ mit kleinem $d$, so müsste $q = \lfloor r/2^{17} \rfloor + 1$ (mit $r = 3^O \bmod M$) eine Zweierpotenz modulo $17 \cdot 257 \cdot 65537$ sein. Das prüft Lean für alle 65536 Restklassen von $O$. Folgerungen: Das Prinzip des kleinsten Vertreters gilt für bis zu 27 ungerade Schritte, und Terras' Äquivalenz $T^k(n) &lt; n \Leftrightarrow 3^o &lt; 2^k$ gilt für jede Fensterlänge $k \le 44$ und jedes $n \ge 2^k$. Am Minimum einer hypothetischen nichttrivialen Bahn mit $m \ge 2^{44}$ ist kein Anfangsfenster der Länge 1 bis 44 kontrahierend. Ehrlich: Die Leiter lässt sich weiter fortsetzen, aber jede Stufe deckt nur endlich viele $O$ ab. Für alle $O$ braucht man Baker.</p>
+    <pre class="lean">theorem power_gap_72023 {k O : Nat} (hk : 17 ≤ k) (h : 3 ^ O &lt; 2 ^ k) :
+    3 ^ O + 72023 ≤ 2 ^ k
+theorem descent_iff_coeff_upto44 {k n : Nat} (hk1 : 1 ≤ k) (hk : k ≤ 44) (hn : 2 ^ k ≤ n) :
+    Titer k n &lt; n ↔ 3 ^ oddsT k n &lt; 2 ^ k
+theorem min_windows_upto44 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 ≤ k)
+    (hk : k ≤ 44) (hm : 2 ^ 44 ≤ m) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1861,7 +1872,7 @@ theorem min_windows_upto22 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 142, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 143, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
