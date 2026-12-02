@@ -1719,6 +1719,16 @@ theorem min_one_mod_four {m : Nat} (h : m % 4 = 1)
     (hmin : ∀ j, m ≤ Titer j m) : m = 1</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 135: Das Prinzip des kleinsten Vertreters</h4>
+    <p>Satz 120 garantiert in einem kontrahierenden Fenster ($3^o &lt; 2^k$) den Abstieg $T^k(n) &lt; n$ erst ab $n \ge 3^o \cdot 2^{k-o}$. Scharf ist: Gilt die diophantische Bedingung $3^o - 2^o &lt; (2^k - 3^o)\cdot 2^o$, so fällt bereits <em>jedes</em> $n \ge 2^k$. In einer solchen Restklasse kann also höchstens der kleinste Vertreter $r &lt; 2^k$ ein Bahnminimum sein. Die Bedingung gilt immer, wenn $2\cdot 3^o \le 2^k$; dann ist jedes Bahnminimum mit diesem Fenster kleiner als $2^k$. Beweis über die scharfe Koeffizientenschranke aus Satz 94. Ehrlich: Für Fenster mit $3^o$ knapp unter $2^k$ hängt alles an der Grösse von $2^k - 3^o$, einer Frage vom Typ Baker (lineare Formen in Logarithmen), die hier offen bleibt. Bis $k = 18$ erfüllen alle kontrahierenden Klassen das Prinzip (Rechnung, kein Beweis).</p>
+    <pre class="lean">theorem smallest_rep_descent {k n : Nat} (h3 : 3 ^ oddsT k n &lt; 2 ^ k)
+    (hD : 3 ^ oddsT k n &lt; (2 ^ k - 3 ^ oddsT k n + 1) * 2 ^ oddsT k n)
+    (hn : 2 ^ k ≤ n) : Titer k n &lt; n
+theorem min_below_window {m k : Nat} (h3 : 2 * 3 ^ oddsT k m ≤ 2 ^ k)
+    (hmin : ∀ j, m ≤ Titer j m) : m &lt; 2 ^ k</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1782,7 +1792,7 @@ theorem min_one_mod_four {m : Nat} (h : m % 4 = 1)
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 134, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 135, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
