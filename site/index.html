@@ -1757,6 +1757,16 @@ theorem smallest_rep_small_odds {k n : Nat} (hk : 3 ≤ k)
     Titer k n &lt; n</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 139: Dichotomie der Anfangsfenster am Bahnminimum</h4>
+    <p>Ist $m$ das Minimum seiner Bahn und $2^k \le m$, dann gibt es für das Fenster der ersten $k$ Halbierungen mit $O$ ungeraden Schritten nur zwei Möglichkeiten: Entweder wächst es ($2^k \le 3^O$), oder es schrumpft nur knapp, nämlich $(2^k - 3^O + 1)\cdot 2^O \le 3^O$. Das folgt aus Satz 135, weil sonst $m$ fallen würde. Mit Satz 138 ist für $k \ge 3$ und $O \le 4$ nur der erste Fall möglich. Ehrlich: Das ist eine Folgerung und in diesem Bereich gleichwertig zu Satz 113. Für grosse $O$ schliesst der zweite Fall nichts aus, solange man keine Baker-artige Lücke hat.</p>
+    <pre class="lean">theorem min_prefix_dichotomy {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk : 2 ^ k ≤ m) :
+    2 ^ k ≤ 3 ^ oddsT k m ∨
+    (3 ^ oddsT k m &lt; 2 ^ k ∧ (2 ^ k - 3 ^ oddsT k m + 1) * 2 ^ oddsT k m ≤ 3 ^ oddsT k m)
+theorem min_prefix_small_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk3 : 3 ≤ k)
+    (hk : 2 ^ k ≤ m) (ho : oddsT k m ≤ 4) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1820,7 +1830,7 @@ theorem smallest_rep_small_odds {k n : Nat} (hk : 3 ≤ k)
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 138, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 139, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
