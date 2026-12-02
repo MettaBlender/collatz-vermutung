@@ -1767,6 +1767,17 @@ theorem min_prefix_small_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk3 :
     (hk : 2 ^ k ≤ m) (ho : oddsT k m ≤ 4) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 140: Elementare Lücke 13 und das Prinzip für $O \le 6$</h4>
+    <p>Verschärfung von Satz 138, weiterhin ohne Baker: Ist $k \ge 6$ und $3^O &lt; 2^k$, so ist $2^k - 3^O \ge 13$ (scharf bei $256 - 243$). Beweis über Restklassen modulo $5440 = 64 \cdot 5 \cdot 17$: $3^O$ hängt dort nur von $O \bmod 16$ ab, $2^k$ für $k \ge 6$ nur von $(k-6) \bmod 8$, und keine der 128 Kombinationen erlaubt eine Differenz von 1 bis 12. Das gilt für alle $k$ und $O$, die endliche Prüfung läuft über Restklassen, nicht über Zahlen. Folgerung mit Satz 135: Für $k \ge 6$ und höchstens sechs ungerade Schritte fällt jedes $n \ge 2^k$, und am Bahnminimum wächst jedes solche Fenster. Ehrlich: Jede feste Lücke deckt nur endlich viele $O$ ab (für $O = 7$ reicht 13 schon nicht mehr). Für alle $O$ braucht man eine Lücke, die wie $(3/2)^O$ wächst, und das ist Baker.</p>
+    <pre class="lean">theorem power_gap_thirteen {k O : Nat} (hk : 6 ≤ k) (h : 3 ^ O &lt; 2 ^ k) :
+    3 ^ O + 13 ≤ 2 ^ k
+theorem smallest_rep_six_odds {k n : Nat} (hk : 6 ≤ k) (h3 : 3 ^ oddsT k n &lt; 2 ^ k)
+    (ho : oddsT k n ≤ 6) (hn : 2 ^ k ≤ n) : Titer k n &lt; n
+theorem min_prefix_six_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk6 : 6 ≤ k)
+    (hk : 2 ^ k ≤ m) (ho : oddsT k m ≤ 6) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1830,7 +1841,7 @@ theorem min_prefix_small_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk3 :
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 139, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 140, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

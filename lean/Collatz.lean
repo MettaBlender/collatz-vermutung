@@ -137,3 +137,4 @@ import Collatz.SmallestRepSharp
 import Collatz.CycleStrongBelow
 import Collatz.PowerGap
 import Collatz.MinPrefixDichotomy
+import Collatz.PowerGap13
