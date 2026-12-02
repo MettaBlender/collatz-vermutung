@@ -133,3 +133,4 @@ import Collatz.MinResidueCriterion
 import Collatz.MaxResidueCriterion
 import Collatz.ExtremeBounds
 import Collatz.SmallestRepresentative
+import Collatz.SmallestRepSharp
