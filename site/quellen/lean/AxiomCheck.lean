@@ -268,3 +268,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.cycle_min_mod128
 #print axioms Collatz.min_residue_criterion
 #print axioms Collatz.min_not_59_mod_128
+#print axioms Collatz.max_residue_criterion
+#print axioms Collatz.max_even_not_6_mod_8
