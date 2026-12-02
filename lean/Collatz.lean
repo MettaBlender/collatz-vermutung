@@ -135,3 +135,4 @@ import Collatz.ExtremeBounds
 import Collatz.SmallestRepresentative
 import Collatz.SmallestRepSharp
 import Collatz.CycleStrongBelow
+import Collatz.PowerGap
