@@ -125,6 +125,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/CycleMinMod128.lean` | Satz 131: Das Bahnminimum m ≥ 2 liegt in 13 von 128 Restklassen (7, 15, 59 mod 128 fallen in 7 Schritten unter m). |
 | `Collatz/MinResidueCriterion.lean` | Satz 132: Allgemeines Restklassen-Kriterium: Ist 3^o < 2^k und T^k(r) < r für den Vertreter r, so ist keine Zahl ≡ r mod 2^k ein Bahnminimum (Sätze 128–131 als Einzelfälle). |
 | `Collatz/MaxResidueCriterion.lean` | Satz 133: Duales Kriterium für Bahnmaxima: Ist 2^k ≤ 3^o und r < T^k(r), so ist keine Zahl ≡ r mod 2^k ein Bahnmaximum; Korollar: ein Zyklenmaximum ist gerade und ≢ 6 mod 8. |
+| `Collatz/ExtremeBounds.lean` | Satz 134: Quantitative Restklassen-Schranken: Bahnminimum m ≡ r mod 2^k mit 3^o ≤ 2^k erfüllt r + (2^k − 3^o)·⌊m/2^k⌋ ≤ T^k(r) (dual für Maxima); in kontrahierenden Klassen nur endlich viele Bahnminima; Korollar: Bahnminimum ≡ 1 mod 4 ist 1. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
