@@ -1789,6 +1789,15 @@ theorem min_prefix_thirteen_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk
     (hk : 2 ^ k ≤ m) (ho : oddsT k m ≤ 13) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 142: Stoppzeit und Koeffizienten-Stoppzeit stimmen bis Länge 22 überein</h4>
+    <p>Terras' Koeffizienten-Stoppzeit-Vermutung (offen) sagt: $T^k(n) &lt; n$ genau dann, wenn $3^o &lt; 2^k$. Die eine Richtung gilt immer. Für die andere kannten wir bisher nur sehr grosse $n \ge 3^o \cdot 2^k$. Jetzt: Für jede Fensterlänge $1 \le k \le 22$ und <em>jedes</em> $n \ge 2^k$ gilt die Äquivalenz. Grund: Aus $3^o &lt; 2^k \le 2^{22}$ folgt $o \le 13$, und dann greifen die elementaren Lücken aus Satz 138, 140 und 141 zusammen mit dem Prinzip des kleinsten Vertreters. Folgerung: Am Minimum einer hypothetischen nichttrivialen Bahn mit $m \ge 2^{22}$ ist jedes Anfangsfenster der Länge 1 bis 22 nicht kontrahierend. Ehrlich: Für $k \ge 23$ reicht die Lücke 269 nicht mehr. Für alle $k$ zugleich bräuchte man eine mit $(3/2)^o$ wachsende Lücke, also Baker.</p>
+    <pre class="lean">theorem descent_iff_coeff_upto22 {k n : Nat} (hk1 : 1 ≤ k) (hk : k ≤ 22) (hn : 2 ^ k ≤ n) :
+    Titer k n &lt; n ↔ 3 ^ oddsT k n &lt; 2 ^ k
+theorem min_windows_upto22 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 ≤ k)
+    (hk : k ≤ 22) (hm : 2 ^ 22 ≤ m) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1852,7 +1861,7 @@ theorem min_prefix_thirteen_odds {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 141, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 142, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
