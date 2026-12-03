@@ -1885,6 +1885,17 @@ theorem cycle_odds_le28_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
     (hc : Titer p x = x) (hO : oddsT p x ≤ 28) : x = 1 ∨ x = 2</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 152: Übertragungsprinzip — Abstieg unter B schliesst Zyklen aus</h4>
+    <p>Satz 151 als allgemeines Prinzip für jede Schranke $B$ und jede Anzahl $O$ ungerader Schritte: Fällt jede Zahl $2 \le n &lt; B$ irgendwann echt unter sich, und gilt für die kleinste Zweierpotenz $2^q &gt; 3^O$ die Zahlbedingung $3^O \le B\,2^O$ und $B\,2^O 3^O &lt; 2^q (B\,2^O + 2^O - 3^O)$, dann ist jeder Zyklus mit genau $O$ ungeraden Schritten trivial, gleich welcher Länge. Mit $2^q = 3^O(1+\varepsilon)$ lautet die Bedingung ungefähr $B &gt; (3/2)^O/\varepsilon$. Grosse $B$ braucht man also genau dort, wo $q/O$ den Wert $\log_2 3$ von oben besonders gut annähert (Rekorde bei $O = 5, 17, 29, 41, 94, 147, 200, 253, 306, \dots$). Die Zyklenfrage für festes $O$ wird so vollständig auf eine Abstiegsaussage für endlich viele Zahlen zurückgeführt.</p>
+    <pre class="lean">theorem cycle_trivial_of_descent {B O q x p : Nat}
+    (hdesc : ∀ n, 2 ≤ n → n &lt; B → ∃ j, Titer j n &lt; n)
+    (hq : 2 ^ (q - 1) ≤ 3 ^ O) (hA : 3 ^ O ≤ B * 2 ^ O)
+    (hk : B * 2 ^ O * 3 ^ O &lt; 2 ^ q * (B * 2 ^ O + 2 ^ O - 3 ^ O))
+    (hp : 0 &lt; p) (hx : 0 &lt; x) (hc : Titer p x = x) (hO : oddsT p x = O) :
+    x = 1 ∨ x = 2</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1948,7 +1959,7 @@ theorem cycle_odds_le28_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 151, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 152, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

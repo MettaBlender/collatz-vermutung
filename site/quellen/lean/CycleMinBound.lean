@@ -52,7 +52,7 @@ theorem dkAll : dscChk 0 1048576 = true := by
   have h14 := dscChk_append (a := 0) 917504 65536 h13 dkBlock14
   exact dscChk_append (a := 0) 983040 65536 h14 dkBlock15
 
-private theorem mb_core {P c m A W B Q : Nat} (hlt : A < P) (hP : Q ≤ P) (heq : m * (P - A) = c)
+theorem mb_core {P c m A W B Q : Nat} (hlt : A < P) (hP : Q ≤ P) (heq : m * (P - A) = c)
     (hU : c * W + P * W ≤ P * A) (hm : B ≤ m) (hA : A ≤ B * W)
     (hk : B * W * A < Q * (B * W + W - A)) : False := by
   have h1 : B * (P - A) ≤ c := by rw [← heq]; exact Nat.mul_le_mul_right _ hm
