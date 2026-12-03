@@ -1809,6 +1809,13 @@ theorem min_windows_upto44 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     (hk : k ≤ 44) (hm : 2 ^ 44 ≤ m) : 2 ^ k ≤ 3 ^ oddsT k m</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 144: Kurze Zyklen liegen ganz unter $2^p$, und wo die Lückenleiter endet</h4>
+    <p>Folgerung aus Satz 143: Ist $x$ ein Glied eines Zyklus der Länge $1 \le p \le 44$, so ist $x &lt; 2^p$, und zwar jedes Glied, nicht nur das kleinste. Im Zyklus ist $3^o &lt; 2^p$; wäre $x \ge 2^p$, so würde $x$ nach Satz 143 nach $p$ Schritten fallen. Satz 137 brauchte dafür noch $2 \cdot 3^o \le 2^p$. Ehrlich zur Grenze der Methode: Die nächste Stufe der Lückenleiter (Lücke 347141 ab $k = 19$) lässt sich mit billigen Moduln nicht erreichen. Schuld ist die echte Fast-Lösung $2^{18} = 3^{11} + 84997$. Sie erzeugt modulo $2^{19} \cdot N$ eine Scheinlösung, solange die Ordnung von 3 modulo $N$ nicht durch $2^{17}$ teilbar ist. Primzahlen mit dieser Eigenschaft und kleiner Ordnung von 2 gibt es bis $2{,}6 \cdot 10^{10}$ keine. Genau hier zeigt sich, warum man für alle $O$ Baker braucht.</p>
+    <pre class="lean">theorem cycle_member_below_upto44 {x p : Nat} (hp1 : 1 ≤ p) (hp : p ≤ 44)
+    (hc : Titer p x = x) (hx : 1 ≤ x) : x &lt; 2 ^ p</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1872,7 +1879,7 @@ theorem min_windows_upto44 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 143, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 144, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
