@@ -1855,6 +1855,13 @@ theorem dvd_of_cycle {x p : Nat} (hc : Titer p x = x) :
     (2 ^ p - 3 ^ onesW (parVec p x)) ∣ cW (parVec p x)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 148: Zyklen mit höchstens zwei ungeraden Schritten sind trivial, für jede Länge</h4>
+    <p>Erste Anwendung der Teilbarkeitsform aus Satz 147. Bei einem ungeraden Schritt ist $c(w) = 2^i$, und ein ungerader Teiler $D = 2^p - 3$ einer Zweierpotenz muss 1 sein, also $p = 2$. Bei zwei ungeraden Schritten ist $c(w) = 3 \cdot 2^i + 2^j$ mit $i &lt; j &lt; p$. Dann teilt $D = 2^p - 9$ auch $3 + 2^{j-i} \le 3 + 2^{p-1}$, und das ist für $p \ge 5$ kleiner als $D$. Es bleibt nur $p = 4$ mit $D = 7$, und dort ist $x \le 20/7$. Ergebnis: Jedes Glied eines Zyklus mit höchstens zwei ungeraden Schritten ist 1 oder 2. Das gilt für alle Längen $p$ zugleich, ohne Rechenschranke und ohne Baker. Ehrlich: Für grosse $O$ wird die Fallunterscheidung schnell unübersichtlich. Allgemein braucht man eine Abschätzung von $2^p - 3^O$ nach unten, und die führt zurück zu Baker.</p>
+    <pre class="lean">theorem cycle_two_odds_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
+    (hc : Titer p x = x) (hO : oddsT p x ≤ 2) : x ≤ 2</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1918,7 +1925,7 @@ theorem dvd_of_cycle {x p : Nat} (hc : Titer p x = x) :
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 147, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 148, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
