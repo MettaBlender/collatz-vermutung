@@ -1926,6 +1926,20 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
         Titer j x % 4 ≠ 0)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 156: Produktschranke für Zyklen</h4>
+    <p>Entlang eines Zyklus ist das Produkt aller Quotienten $T(x)/x$ gleich 1. Ein gerader Schritt halbiert, ein ungerader multipliziert mit $\frac{3x+1}{2x} = \frac32 + \frac{1}{2x} \le \frac{3m+1}{2m}$, wobei $m$ das kleinste Glied ist. Für einen Zyklus der Länge $p$ mit $O$ ungeraden Schritten folgt $2^p \cdot m^O \le (3m+1)^O$. Der Abstand zu $3^O$ wächst also nur wie $(1 + \frac{1}{3m})^O$, und das ist bei grossem Minimum winzig.</p>
+    <pre class="lean">theorem cycle_product_bound {m x p : Nat} (hx : 0 &lt; x) (hc : Titer p x = x)
+    (hmin : ∀ j, m ≤ Titer j x) : 2 ^ p * m ^ oddsT p x ≤ (3 * m + 1) ^ oddsT p x</pre>
+  </div>
+
+  <div class="theorem">
+    <h4>Satz 157: Kein Zyklus mit weniger als 2966 ungeraden Schritten</h4>
+    <p>Zusammen mit $3^O &lt; 2^p$ und $m \ge 2^{20}$ (Satz 151) verlangt Satz 156, dass $2^p$ im sehr schmalen Bereich $3^O &lt; 2^p \le 3^O (1 + 3^{-1} 2^{-20})^O$ liegt. Eine Kernel-Rechnung über die Exponenten zeigt, dass es für kein $O &lt; 2966$ eine solche Zweierpotenz gibt. Damit sind alle Zyklen mit weniger als 2966 ungeraden Schritten trivial, ein Sprung von $O \le 32$ (bis auf zwei Restfälle) auf $O \le 2965$ ohne Ausnahme. Die Grenze ist für diese Methode scharf: Bei $O = 2966$ reicht $m \ge 2^{20}$ nicht mehr.</p>
+    <pre class="lean">theorem cycle_odds_lt2966_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
+    (hc : Titer p x = x) (hO : oddsT p x &lt; 2966) : x = 1 ∨ x = 2</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1989,7 +2003,7 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 155, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 157, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
