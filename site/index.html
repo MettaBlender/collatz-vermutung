@@ -1826,6 +1826,20 @@ theorem cycle_period_iff_word {x p d : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
     Titer d x = x ↔ wordRot d (parVec p x) = parVec p x</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 146: Jeder Zyklus ist ein Zyklus der $3n + D$-Abbildung auf den c-Werten</h4>
+    <p>Für einen Zyklus der Länge $p$ mit $O$ ungeraden Schritten sei $D = 2^p - 3^O$ (ungerade). Alle Glieder haben dasselbe $O$, also dasselbe $D$, und die Zyklusgleichung gibt $D \cdot x_j = c_p(x_j)$, wobei $c_p$ nur vom (gedrehten) Paritätswort abhängt. Zwei Folgerungen: (a) Die Glieder sind genau so angeordnet wie ihre c-Werte, $x &lt; y \iff c_p(x) &lt; c_p(y)$. Das Zyklenminimum ist die Drehung des Worts mit dem kleinsten c-Wert. (b) Für die Abbildung $T_D(n) = n/2$ bzw. $(3n + D)/2$ gilt $T_D(D x) = D\, T(x)$ für jedes ungerade $D$. Die c-Werte der Drehungen bilden also einen Zyklus von $T_D$. Die Suche nach $3n+1$-Zyklen wird so zur rein kombinatorischen Frage, wann die c-Werte der Drehungen eines Worts eine $T_D$-Bahn bilden (Lagarias' Sicht der $3x + d$-Probleme).</p>
+    <pre class="lean">def TD (D n : Nat) : Nat := if n % 2 = 0 then n / 2 else (3 * n + D) / 2
+
+theorem cycle_order_by_cT {x y p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
+    (hcx : Titer p x = x) (hcy : Titer p y = y) (ho : oddsT p y = oddsT p x) :
+    x &lt; y ↔ cT p x &lt; cT p y
+
+theorem cycle_scaled {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc : Titer p x = x) (j : Nat) :
+    (2 ^ p - 3 ^ oddsT p x) * Titer j x = cT p (Titer j x) ∧
+    TD (2 ^ p - 3 ^ oddsT p x) (cT p (Titer j x)) = cT p (Titer (j + 1) x)</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1889,7 +1903,7 @@ theorem cycle_period_iff_word {x p d : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 145, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 146, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
