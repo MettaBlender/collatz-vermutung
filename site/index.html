@@ -1862,6 +1862,13 @@ theorem dvd_of_cycle {x p : Nat} (hc : Titer p x = x) :
     (hc : Titer p x = x) (hO : oddsT p x ≤ 2) : x ≤ 2</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 149: Zyklen mit höchstens vier ungeraden Schritten sind trivial, für jede Länge</h4>
+    <p>Statt eines beliebigen Glieds nimmt man das Zyklenminimum $m$. Es ist ungerade (Satz 126) und nicht durch 3 teilbar (Satz 22). Aus der Zyklusgleichung $m \,(2^p - 3^O) = c$ und der Schranke $c \cdot 2^O \le 2^p (3^O - 2^O)$ (Satz 94) folgt: Wäre $m \ge 5$, dann $5 (2^p - 3^O)\, 2^O \le 2^p (3^O - 2^O)$, und für $O \le 4$ erzwingt das $2^p \le 432$, also $p \le 8$. Solche kurzen Zyklen liegen nach Satz 144 unter $2^p \le 256$ und sind durch eine endliche Prüfung trivial. Also ist $m &lt; 5$, ungerade und nicht durch 3 teilbar, das heisst $m = 1$, und der Zyklus ist $1 \to 2 \to 1$. Die Bedingung „nicht durch 3 teilbar" ist entscheidend: Ohne sie reicht das Argument nur bis $O \le 3$. Mit den Restklassen-Sätzen 128 bis 131 für das Minimum lässt sich die Grenze weiter schieben.</p>
+    <pre class="lean">theorem cycle_four_odds_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
+    (hc : Titer p x = x) (hO : oddsT p x ≤ 4) : x = 1 ∨ x = 2</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1925,7 +1932,7 @@ theorem dvd_of_cycle {x p : Nat} (hc : Titer p x = x) :
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 148, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 149, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

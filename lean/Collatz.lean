@@ -146,3 +146,4 @@ import Collatz.CyclePeriodWord
 import Collatz.CycleScaled
 import Collatz.WordTD
 import Collatz.SmallOddCycles
+import Collatz.FourOddCycles
