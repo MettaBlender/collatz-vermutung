@@ -1927,9 +1927,9 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
   </div>
 
   <div class="theorem">
-    <h4>Satz 156: Produktschranke für Zyklen</h4>
-    <p>Entlang eines Zyklus ist das Produkt aller Quotienten $T(x)/x$ gleich 1. Ein gerader Schritt halbiert, ein ungerader multipliziert mit $\frac{3x+1}{2x} = \frac32 + \frac{1}{2x} \le \frac{3m+1}{2m}$, wobei $m$ das kleinste Glied ist. Für einen Zyklus der Länge $p$ mit $O$ ungeraden Schritten folgt $2^p \cdot m^O \le (3m+1)^O$. Der Abstand zu $3^O$ wächst also nur wie $(1 + \frac{1}{3m})^O$, und das ist bei grossem Minimum winzig.</p>
-    <pre class="lean">theorem cycle_product_bound {m x p : Nat} (hx : 0 &lt; x) (hc : Titer p x = x)
+    <h4>Satz 156: Produktschranke für Zyklen, verallgemeinert</h4>
+    <p>Verallgemeinerung von Satz 91 auf einen beliebigen Startpunkt und eine beliebige untere Schranke $m$ aller Glieder. Entlang eines Zyklus ist das Produkt aller Quotienten $T(x)/x$ gleich 1. Ein gerader Schritt halbiert, ein ungerader multipliziert mit $\frac{3x+1}{2x} = \frac32 + \frac{1}{2x} \le \frac{3m+1}{2m}$, wobei $m$ das kleinste Glied ist. Für einen Zyklus der Länge $p$ mit $O$ ungeraden Schritten folgt $2^p \cdot m^O \le (3m+1)^O$. Der Abstand zu $3^O$ wächst also nur wie $(1 + \frac{1}{3m})^O$, und das ist bei grossem Minimum winzig.</p>
+    <pre class="lean">theorem cycle_product_bound_ge {m x p : Nat} (hx : 0 &lt; x) (hc : Titer p x = x)
     (hmin : ∀ j, m ≤ Titer j x) : 2 ^ p * m ^ oddsT p x ≤ (3 * m + 1) ^ oddsT p x</pre>
   </div>
 

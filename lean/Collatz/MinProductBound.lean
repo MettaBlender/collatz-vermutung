@@ -2,7 +2,7 @@ import Collatz.CycleTransfer
 import Collatz.CycleLengthRigid
 
 /-!
-# Satz 156 und 157: Produktschranke für Zyklen
+# Satz 156 und 157: Produktschranke für Zyklen (Verallgemeinerung von Satz 91)
 
 Entlang eines Zyklus ist das Produkt der Quotienten `T(x)/x` gleich `1`. Ein ungerader Schritt
 multipliziert mit `(3x+1)/(2x) ≤ (3m+1)/(2m)`, wenn `m ≤ x` das Zyklenminimum ist, ein gerader mit
@@ -19,7 +19,7 @@ Die Grenze ist scharf für die Methode: bei `O = 2966` reicht `m ≥ 2^20` nicht
 namespace Collatz
 
 /-- Produktungleichung entlang einer Bahn, die nie unter `m` fällt. -/
-theorem orbit_product_bound {m : Nat} : ∀ k x, (∀ j, m ≤ Titer j x) →
+theorem orbit_minprod_bound {m : Nat} : ∀ k x, (∀ j, m ≤ Titer j x) →
     2 ^ k * m ^ oddsT k x * Titer k x ≤ (3 * m + 1) ^ oddsT k x * x := by
   intro k
   induction k with
@@ -66,9 +66,9 @@ theorem orbit_product_bound {m : Nat} : ∀ k x, (∀ j, m ≤ Titer j x) →
 
 /-- **Satz 156 (Produktschranke).** Hat ein Zyklus durch `x` die Länge `p`, `O` ungerade Schritte
 und liegen alle Glieder bei mindestens `m`, so gilt `2^p · m^O ≤ (3m+1)^O`. -/
-theorem cycle_product_bound {m x p : Nat} (hx : 0 < x) (hc : Titer p x = x)
+theorem cycle_product_bound_ge {m x p : Nat} (hx : 0 < x) (hc : Titer p x = x)
     (hmin : ∀ j, m ≤ Titer j x) : 2 ^ p * m ^ oddsT p x ≤ (3 * m + 1) ^ oddsT p x := by
-  have h := orbit_product_bound p x hmin
+  have h := orbit_minprod_bound p x hmin
   rw [hc] at h
   exact Nat.le_of_mul_le_mul_right h hx
 
@@ -90,33 +90,33 @@ theorem product_bound_mono {B m O P : Nat} (hB : 0 < B) (hBm : B ≤ m)
     _ ≤ (3 * B + 1) ^ O * m ^ O := hp
 
 /-- Prüfung für ein `O` mit Exponent `q`: `2^q ≤ 2·3^O` und `(3B+1)^O < 2^q · B^O`. -/
-def pOk (B O q : Nat) : Bool :=
+def mpOk (B O q : Nat) : Bool :=
   Nat.ble (2 ^ q) (2 * 3 ^ O) && Nat.blt ((3 * B + 1) ^ O) (2 ^ q * B ^ O)
 
 /-- Nächster Exponent: kleinstes `q' ∈ {q, q+1, q+2}` mit `3^O < 2^q'`. -/
-def nq (O q : Nat) : Nat :=
+def mpNq (O q : Nat) : Nat :=
   if Nat.blt (3 ^ O) (2 ^ q) then q else if Nat.blt (3 ^ O) (2 ^ (q + 1)) then q + 1 else q + 2
 
-/-- Prüft `pOk` für `n` aufeinanderfolgende Werte von `O`. -/
-def pGo (B : Nat) : Nat → Nat → Nat → Bool
+/-- Prüft `mpOk` für `n` aufeinanderfolgende Werte von `O`. -/
+def mpGo (B : Nat) : Nat → Nat → Nat → Bool
   | 0, _, _ => true
-  | n + 1, O, q => pOk B O (nq O q) && pGo B n (O + 1) (nq O q)
+  | n + 1, O, q => mpOk B O (mpNq O q) && mpGo B n (O + 1) (mpNq O q)
 
-theorem pGo_sound {B : Nat} : ∀ n O q, pGo B n O q = true →
-    ∀ O', O ≤ O' → O' < O + n → ∃ q', pOk B O' q' = true := by
+theorem mpGo_sound {B : Nat} : ∀ n O q, mpGo B n O q = true →
+    ∀ O', O ≤ O' → O' < O + n → ∃ q', mpOk B O' q' = true := by
   intro n
   induction n with
   | zero => intro O q _ O' h1 h2; exact absurd h2 (by omega)
   | succ n ih =>
     intro O q h O' h1 h2
-    have h' : pOk B O (nq O q) = true ∧ pGo B n (O + 1) (nq O q) = true := by
-      simpa only [pGo, Bool.and_eq_true] using h
+    have h' : mpOk B O (mpNq O q) = true ∧ mpGo B n (O + 1) (mpNq O q) = true := by
+      simpa only [mpGo, Bool.and_eq_true] using h
     rcases Nat.lt_or_ge O' (O + 1) with hl | hg
     · have hO : O' = O := by omega
       rw [hO]; exact ⟨_, h'.1⟩
-    · exact ih (O + 1) (nq O q) h'.2 O' hg (by omega)
+    · exact ih (O + 1) (mpNq O q) h'.2 O' hg (by omega)
 
-theorem pGo2966 : pGo 1048576 2966 0 0 = true := by decide +kernel
+theorem mpGo2966 : mpGo 1048576 2966 0 0 = true := by decide +kernel
 
 private theorem pb_triv : ∀ j n, (n = 1 ∨ n = 2) → (Titer j n = 1 ∨ Titer j n = 2) := by
   intro j
@@ -144,12 +144,12 @@ theorem cycle_odds_lt2966_trivial {x p : Nat} (hp : 0 < p) (hx : 0 < x) (hc : Ti
     · exfalso
       have hB := cycle_min_ge_of_descent descent_below_pow20 h hminm
       have hlt := cycle_three_pow_lt hp hm0 hcm
-      have hprod := product_bound_mono (by decide) hB (cycle_product_bound hm0 hcm hminm)
+      have hprod := product_bound_mono (by decide) hB (cycle_product_bound_ge hm0 hcm hminm)
       rw [hom] at hlt hprod
-      obtain ⟨q, hq⟩ := pGo_sound 2966 0 0 pGo2966 (oddsT p x) (Nat.zero_le _) (by omega)
+      obtain ⟨q, hq⟩ := mpGo_sound 2966 0 0 mpGo2966 (oddsT p x) (Nat.zero_le _) (by omega)
       have hq' : Nat.ble (2 ^ q) (2 * 3 ^ oddsT p x) = true ∧
           Nat.blt ((3 * 1048576 + 1) ^ oddsT p x) (2 ^ q * 1048576 ^ oddsT p x) = true := by
-        simpa only [pOk, Bool.and_eq_true] using hq
+        simpa only [mpOk, Bool.and_eq_true] using hq
       have h1 := Nat.le_of_ble_eq_true hq'.1
       have h2 : (3 * 1048576 + 1) ^ oddsT p x + 1 ≤ 2 ^ q * 1048576 ^ oddsT p x :=
         Nat.le_of_ble_eq_true hq'.2
