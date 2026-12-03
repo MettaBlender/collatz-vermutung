@@ -1816,6 +1816,16 @@ theorem min_windows_upto44 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     (hc : Titer p x = x) (hx : 1 ≤ x) : x &lt; 2 ^ p</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 145: Die Perioden eines Zyklus sind genau die Perioden seines Paritätsworts</h4>
+    <p>Ist $x \ge 1$ ein Startpunkt mit $T^p(x) = x$, so ist auch $y = T^d(x)$ ein Startpunkt eines Zyklus der Länge $p$, und sein Paritätswort ist das Wort von $x$, zyklisch um $d$ Stellen verschoben. Weil das Wort nach Böhm–Sontacchi (Satz 24) den Startpunkt festlegt, gilt: $T^d(x) = x$ genau dann, wenn das Wort unter Verschiebung um $d$ gleich bleibt. Die ganze Periodenstruktur eines Zyklus (Teilperioden, Zahl der verschiedenen Glieder) ist damit rein kombinatorisch am Wort ablesbar. Folgerung: Hält keine echte Verschiebung das Wort fest, so hat der Zyklus die exakte Minimalperiode $p$. Für die Suche nach Zyklen heisst das: Man muss nur primitive Wörter (Lyndon-Wörter, eines pro Drehklasse) betrachten.</p>
+    <pre class="lean">def wordRot (d : Nat) (v : List Bool) : List Bool := v.drop d ++ v.take d
+
+theorem cycle_period_iff_word {x p d : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
+    (hc : Titer p x = x) (hd : d ≤ p) :
+    Titer d x = x ↔ wordRot d (parVec p x) = parVec p x</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1879,7 +1889,7 @@ theorem min_windows_upto44 {m k : Nat} (hmin : ∀ j, m ≤ Titer j m) (hk1 : 1 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 144, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 145, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
