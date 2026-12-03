@@ -148,3 +148,5 @@ import Collatz.WordTD
 import Collatz.SmallOddCycles
 import Collatz.FourOddCycles
 import Collatz.EightOddCycles
+import Collatz.CycleMinDefs
+import Collatz.CycleMinBound
