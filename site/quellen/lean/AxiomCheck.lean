@@ -299,3 +299,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.descent_iff_coeff_upto44
 #print axioms Collatz.min_windows_upto44
 #print axioms Collatz.cycle_member_below_upto44
+#print axioms Collatz.cycle_period_iff_word
+#print axioms Collatz.cycle_exact_period

@@ -142,3 +142,4 @@ import Collatz.PowerGap269
 import Collatz.StoppingAgree22
 import Collatz.PowerGap72023
 import Collatz.CycleBelow44
+import Collatz.CyclePeriodWord
