@@ -117,6 +117,9 @@ jobs:
             lake build Collatz.V26.$(basename "$f" .lean)
           done
           lake build Collatz.Verified26All Collatz.CycleShape26 Collatz.Verified27
+          for c in $(seq 0 15); do
+            lake build Collatz.CycleMinChunk$c
+          done
 
   lean-mathlib:
     # Sätze mit Mathlib (eigenes Projekt, vorkompilierte Mathlib aus dem offiziellen Cache)
