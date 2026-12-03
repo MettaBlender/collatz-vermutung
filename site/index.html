@@ -1906,6 +1906,15 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     (hx3 : 3 ≤ x) (hO : oddsT p x ≤ 32) : 2 ^ p &lt; 2 * 3 ^ oddsT p x</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 154: Steckbrief der verbleibenden Zyklen mit höchstens 32 ungeraden Schritten</h4>
+    <p>Die Sätze 151 bis 153 zusammen ergeben einen vollständigen Steckbrief. Hat ein Zyklus ein Glied $x \ge 3$ und höchstens 32 ungerade Schritte, dann gilt genau einer von zwei Fällen: entweder $O = 29$, Länge $p = 46$ und Minimum in $[2^{20},\ 5\,174\,656]$, oder $O = 32$, Länge $p = 51$ und Minimum in $[2^{20},\ 2\,436\,217]$. Begründung: $O \le 28$ schliesst Satz 151 aus. Für $O = 30, 31$ greift das Übertragungsprinzip (Satz 152) schon mit $B = 2^{20}$. Für $O = 29, 32$ erzwingt die Längenstarrheit (Satz 153) die kürzeste Länge, und die Böhm–Sontacchi-Schranke liefert eine explizite obere Schranke für das Minimum. Die zwei Restfälle sind genau die Stellen, an denen $2^q$ besonders knapp über $3^O$ liegt ($2^{46} \approx 1.025 \cdot 3^{29}$).</p>
+    <pre class="lean">theorem small_cycle_profile {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc : Titer p x = x)
+    (hx3 : 3 ≤ x) (hO : oddsT p x ≤ 32) :
+    ∃ m, 1048576 ≤ m ∧ Titer p m = m ∧ (∀ j, m ≤ Titer j m) ∧
+      ((oddsT p x = 29 ∧ p = 46 ∧ m ≤ 5174656) ∨ (oddsT p x = 32 ∧ p = 51 ∧ m ≤ 2436217))</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1969,7 +1978,7 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 153, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 154, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
