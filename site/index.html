@@ -1840,6 +1840,21 @@ theorem cycle_scaled {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc : Titer p x
     TD (2 ^ p - 3 ^ oddsT p x) (cT p (Titer j x)) = cT p (Titer (j + 1) x)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 147: Jedes Paritätswort trägt einen $3n + D$-Zyklus, und Zyklen sind eine Teilbarkeitsfrage</h4>
+    <p>Für ein Wort $w$ der Länge $p$ mit $O$ Einsen sei $c(w) = \sum_{w_i = 1} 3^{(\text{Einsen nach } i)}\, 2^i$ und $D = 2^p - 3^O &gt; 0$. Dann gilt ganz ohne Collatz-Bahn: $c(w)$ ist genau dann ungerade, wenn $w$ mit 1 beginnt, und $T_D(c(w)) = c(\text{Drehung von } w)$. Die c-Werte der $p$ Drehungen bilden also <em>immer</em> einen Zyklus der $3n + D$-Abbildung mit demselben Paritätswort. Teilt $D$ den Wert $c(w)$, dann ist $x = c(w)/D$ ein Startpunkt eines echten $3n+1$-Zyklus der Länge $p$. Umgekehrt teilt $D$ den c-Wert des Worts jedes $3n+1$-Zyklus. Die Frage nach weiteren Zyklen ist damit vollständig und formal die Frage, ob für ein Wort mit $3^O &lt; 2^p$ (ausser den Wörtern des Zyklus $1 \to 2 \to 1$) die Teilbarkeit $2^p - 3^O \mid c(w)$ gilt.</p>
+    <pre class="lean">theorem TD_cW_rot1 (w : List Bool) (h : 3 ^ onesW w &lt; 2 ^ w.length) :
+    TD (2 ^ w.length - 3 ^ onesW w) (cW w) = cW (rot1 w)
+
+theorem word_cycle_of_dvd (w : List Bool) (h : 3 ^ onesW w &lt; 2 ^ w.length)
+    (hd : (2 ^ w.length - 3 ^ onesW w) ∣ cW w) :
+    Titer w.length (cW w / (2 ^ w.length - 3 ^ onesW w)) =
+      cW w / (2 ^ w.length - 3 ^ onesW w)
+
+theorem dvd_of_cycle {x p : Nat} (hc : Titer p x = x) :
+    (2 ^ p - 3 ^ onesW (parVec p x)) ∣ cW (parVec p x)</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -1903,7 +1918,7 @@ theorem cycle_scaled {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc : Titer p x
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 146, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 147, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>

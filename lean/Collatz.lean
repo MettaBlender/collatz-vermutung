@@ -144,3 +144,4 @@ import Collatz.PowerGap72023
 import Collatz.CycleBelow44
 import Collatz.CyclePeriodWord
 import Collatz.CycleScaled
+import Collatz.WordTD
