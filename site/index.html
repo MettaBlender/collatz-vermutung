@@ -1950,9 +1950,16 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
 
   <div class="theorem">
     <h4>Satz 159: 63.09 % ungerade Schritte in jedem Anfangsstück</h4>
-    <p>Fällt eine Bahn nie unter ihr Startglied $m \ge 2$ (so verhält sich das kleinste Glied jedes Gegenbeispiels), dann gilt für <strong>jedes</strong> $k$: Unter den ersten $k$ Schritten sind mindestens $\frac{306}{485} k \approx 0.6309\,k$ ungerade. Bisher war das nur für einzelne $k$ (1000, 10 000) abgelesen. Der Trick ist eine lineare Form der Dichteschranke: Aus $2^k M^o \le (3M+1)^o$ und $(3M+1)^b \le 2^a M^b$ folgt $b k \le a o$, durch Potenzieren und Kürzen. Mit $M = 2^{20}$ (Satz 151) und $a/b = 485/306 = 1.584967\ldots$, knapp über $\log_2 3 = 1.584962\ldots$, reicht eine einzige Kernel-Prüfung für alle $k$. Der kritische Anteil ist $1/\log_2 3 = 0.63093$, die Schranke liegt nur $2 \cdot 10^{-6}$ darunter. Der Beweis kommt ohne Auswahlaxiom aus.</p>
+    <p>Fällt eine Bahn nie unter ihr Startglied $m \ge 2$ (so verhält sich das kleinste Glied jedes Gegenbeispiels), dann gilt für <strong>jedes</strong> $k$: Unter den ersten $k$ Schritten sind mindestens $\frac{306}{485} k \approx 0.6309\,k$ ungerade. Für alle $k$ zugleich gab es bisher nur die Schranke $5/8 = 62.5\,\%$ (im Beweis von Satz 64), die 63.09 % nur für einzelne $k$ (1000, 10 000, Satz 32). Der Trick ist eine lineare Form der Dichteschranke: Aus $2^k M^o \le (3M+1)^o$ und $(3M+1)^b \le 2^a M^b$ folgt $b k \le a o$, durch Potenzieren und Kürzen. Mit $M = 2^{20}$ (Satz 151) und $a/b = 485/306 = 1.584967\ldots$, knapp über $\log_2 3 = 1.584962\ldots$, reicht eine einzige Kernel-Prüfung für alle $k$. Der kritische Anteil ist $1/\log_2 3 = 0.63093$, die Schranke liegt nur $2 \cdot 10^{-6}$ darunter. Der Beweis kommt ohne Auswahlaxiom aus.</p>
     <pre class="lean">theorem orbitMin_density_linear {m : Nat} (h2 : 2 ≤ m) (hmin : IsOrbitMin m) (k : Nat) :
     306 * k ≤ 485 * oddsT k m</pre>
+  </div>
+
+  <div class="theorem">
+    <h4>Satz 160: Mindestens 26.18 % Doppel-Aufstiege in jedem Anfangsstück</h4>
+    <p>Ein Doppel-Aufstieg sind zwei ungerade Schritte direkt hintereinander. Jeder Lauf von $L$ ungeraden Schritten enthält $L-1$ Doppel-Aufstiege und endet gerade, darum gilt für jede Paritätsfolge $2o \le J + d + 1$ ($o$ ungerade Schritte, $d$ Doppel-Aufstiege unter den ersten $J$). Zusammen mit Satz 159 folgt für jedes Bahnminimum $m \ge 2$ und jedes $J$: $127\,J \le 485\,(d+1)$. Satz 64 hatte mit der Dichte $5/8$ nur $J/4$, also 25 %. Die Grenze dieser Methode ist $2/\log_2 3 - 1 = 26.19\,\%$, die Schranke liegt also praktisch darauf. Beide Teile sind jetzt ohne Auswahlaxiom bewiesen.</p>
+    <pre class="lean">theorem orbitMin_double_odd_uniform {m : Nat} (h2 : 2 ≤ m) (hmin : IsOrbitMin m) (J : Nat) :
+    127 * J ≤ 485 * (doCnt m 0 J + 1)</pre>
   </div>
 
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
@@ -2018,7 +2025,7 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 159, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 160, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
