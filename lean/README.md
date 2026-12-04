@@ -151,6 +151,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/MinProductBound.lean` | Satz 156: Produktschranke (Verallgemeinerung von Satz 91) 2^p · m^O ≤ (3m+1)^O für jeden Zyklus mit Minimum m. Satz 157: Jeder Zyklus mit weniger als 2966 ungeraden Schritten ist trivial. |
 | `Collatz/MinProductTransfer.lean` | Satz 158: Übertragungsprinzip II. Abstieg unter B plus Produktschranke schliesst alle Zyklen mit weniger als N ungeraden Schritten aus, sobald eine endliche Zahlbedingung gilt (B = 2^20 gibt N = 2966). |
 | `Collatz/OddDensityUniform.lean` | Satz 159: Fällt m ≥ 2 nie unter sich, so gilt für jedes k: 306·k ≤ 485·(ungerade Schritte unter den ersten k). Mindestens 63.09 % ungerade Schritte in jedem Anfangsstück, ohne Auswahlaxiom. |
+| `Collatz/DoubleOddUniform.lean` | Satz 160: Für jedes Bahnminimum m ≥ 2 und jedes J gilt 127·J ≤ 485·(Doppel-Aufstiege + 1), also mindestens 26.18 % statt 25 % (Satz 64), ohne Auswahlaxiom. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
