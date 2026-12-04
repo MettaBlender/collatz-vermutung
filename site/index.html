@@ -1935,7 +1935,7 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
 
   <div class="theorem">
     <h4>Satz 157: Kein Zyklus mit weniger als 2966 ungeraden Schritten</h4>
-    <p>Zusammen mit $3^O &lt; 2^p$ und $m \ge 2^{20}$ (Satz 151) verlangt Satz 156, dass $2^p$ im sehr schmalen Bereich $3^O &lt; 2^p \le 3^O (1 + 3^{-1} 2^{-20})^O$ liegt. Eine Kernel-Rechnung über die Exponenten zeigt, dass es für kein $O &lt; 2966$ eine solche Zweierpotenz gibt. Damit sind alle Zyklen mit weniger als 2966 ungeraden Schritten trivial, ein Sprung von $O \le 32$ (bis auf zwei Restfälle) auf $O \le 2965$ ohne Ausnahme. Die Grenze ist für diese Methode scharf: Bei $O = 2966$ reicht $m \ge 2^{20}$ nicht mehr.</p>
+    <p><strong>Einordnung:</strong> Satz 27 zeigt mit der Verifikation bis $2^{27}$ schon mindestens 15 601 ungerade Schritte. Satz 157 ist schwächer und nur insofern neu, als er ohne das Auswahlaxiom (Classical.choice) auskommt und direkt mit $T$ und der Abstiegsprüfung bis $2^{20}$ arbeitet. Zusammen mit $3^O &lt; 2^p$ und $m \ge 2^{20}$ (Satz 151) verlangt Satz 156, dass $2^p$ im sehr schmalen Bereich $3^O &lt; 2^p \le 3^O (1 + 3^{-1} 2^{-20})^O$ liegt. Eine Kernel-Rechnung über die Exponenten zeigt, dass es für kein $O &lt; 2966$ eine solche Zweierpotenz gibt. Damit sind alle Zyklen mit weniger als 2966 ungeraden Schritten trivial, ein Sprung von $O \le 32$ (bis auf zwei Restfälle) auf $O \le 2965$ ohne Ausnahme. Die Grenze ist für diese Methode scharf: Bei $O = 2966$ reicht $m \ge 2^{20}$ nicht mehr.</p>
     <pre class="lean">theorem cycle_odds_lt2966_trivial {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x)
     (hc : Titer p x = x) (hO : oddsT p x &lt; 2966) : x = 1 ∨ x = 2</pre>
   </div>
