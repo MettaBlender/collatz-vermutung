@@ -1962,6 +1962,21 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     127 * J ≤ 485 * (doCnt m 0 J + 1)</pre>
   </div>
 
+  <div class="theorem">
+    <h4>Satz 161: Produkt-Sandwich und untere Schranke für das Maximum eines Zyklus</h4>
+    <p>Über einen Zyklus ist das Produkt der Quotienten $T(x)/x$ gleich 1. Ein ungerader Schritt multipliziert mit $\tfrac12(3 + \tfrac1x)$, ein gerader mit $\tfrac12$. Also ist $2^p = \prod_{x \text{ ungerade}} (3 + \tfrac1x)$, und mit Minimum $m$ und Maximum $M$ folgt das Sandwich</p>
+    <div class="formula">$$\left(3 + \tfrac1M\right)^O \le 2^p \le \left(3 + \tfrac1m\right)^O .$$</div>
+    <p>Die rechte Hälfte ist Satz 156, die linke ist neu. Mit der Bernoulli-Ungleichung folgt daraus $O \cdot 3^O \le 3M\,(2^p - 3^O)$, also</p>
+    <div class="formula">$$M \ge \frac{O \cdot 3^{O-1}}{2^p - 3^O}.$$</div>
+    <p>Die bekannte untere Schranke für jedes Zyklusglied (Satz 93) ist $\frac{3^O - 2^O}{2^p - 3^O}$. Für das Maximum ist die neue um etwa den Faktor $O/3$ grösser. Je besser $2^p$ die Zahl $3^O$ annähert und je mehr ungerade Schritte, desto höher muss jeder Zyklus hinauf. Beweis ohne Auswahlaxiom.</p>
+    <pre class="lean">theorem cycle_product_bound_le {M x p : Nat} (hx : 0 &lt; x) (hc : Titer p x = x)
+    (hmax : ∀ j, Titer j x ≤ M) : (3 * M + 1) ^ oddsT p x ≤ 2 ^ p * M ^ oddsT p x
+
+theorem cycle_max_lower {M x p : Nat} (hx : 0 &lt; x) (hc : Titer p x = x)
+    (hmax : ∀ j, Titer j x ≤ M) :
+    oddsT p x * 3 ^ oddsT p x + 3 ^ (oddsT p x + 1) * M ≤ 3 * M * 2 ^ p</pre>
+  </div>
+
   <details class="source"><summary>Kompletter Lean-Quelltext</summary>
     <div class="tabs" id="lean-tabs"></div>
     <pre class="lean code" id="lean-code">Lädt …</pre>
@@ -2025,7 +2040,7 @@ theorem cycle_length_rigid_le32 {x p : Nat} (hp : 0 &lt; p) (hx : 0 &lt; x) (hc 
     <li><strong>Fast alle Zahlen fallen ab</strong> (Terras 1976, Everett 1977). Das ist jetzt in Lean bewiesen (Satz 15), und unser Sieb ist eine konkrete, verifizierte Version davon.</li>
     <li><strong>Tao (2019):</strong> Fast alle Startzahlen (im Sinne der logarithmischen Dichte) erreichen fast beschränkte Werte. Das stärkste bekannte Resultat in diese Richtung, aber kein Beweis.</li>
     <li><strong>Conway (1972):</strong> Verallgemeinerte Collatz-Probleme können unentscheidbar sein. Das zeigt, wie schwer solche Fragen grundsätzlich sind.</li>
-    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 160, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
+    <li><strong>Unser Beitrag:</strong> nachvollziehbare Experimente und formal geprüfte Teilresultate (Sätze 1 bis 161, ohne <code>sorry</code>). Was ein Beweis leisten müsste, ist jetzt formal klar:
       <ul>
         <li>Nach Satz 11 muss er Divergenz und weitere Zyklen ausschliessen.</li>
         <li>Nach Satz 13 bis 19 müsste ein Gegenbeispiel riesig sein (kleinstes Glied $\ge 2^{27}$, jeder weitere Zyklus $\ge 40\,328$ Schritte und von der Länge $1719a+38\,609b$, kein kurzer 1-Zyklus) und am Anfang ungewöhnlich viele ungerade Schritte haben.</li>
