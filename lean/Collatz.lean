@@ -156,3 +156,4 @@ import Collatz.CycleSmallProfile
 import Collatz.CycleWindowNarrow
 import Collatz.MinProductBound
 import Collatz.MinProductTransfer
+import Collatz.OddDensityUniform
