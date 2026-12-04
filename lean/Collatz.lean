@@ -155,3 +155,4 @@ import Collatz.CycleLengthRigid
 import Collatz.CycleSmallProfile
 import Collatz.CycleWindowNarrow
 import Collatz.MinProductBound
+import Collatz.MinProductTransfer
