@@ -153,6 +153,7 @@ vollständig bewiesen, ohne `sorry` und ohne zusätzliche Axiome.
 | `Collatz/OddDensityUniform.lean` | Satz 159: Fällt m ≥ 2 nie unter sich, so gilt für jedes k: 306·k ≤ 485·(ungerade Schritte unter den ersten k). Mindestens 63.09 % ungerade Schritte in jedem Anfangsstück, ohne Auswahlaxiom. |
 | `Collatz/DoubleOddUniform.lean` | Satz 160: Für jedes Bahnminimum m ≥ 2 und jedes J gilt 127·J ≤ 485·(Doppel-Aufstiege + 1), also mindestens 26.18 % statt 25 % (Satz 64), ohne Auswahlaxiom. |
 | `Collatz/MaxProductBound.lean` | Satz 161: Produkt-Sandwich (3M+1)^O ≤ 2^p·M^O für jede obere Schranke M eines Zyklus, daraus O·3^O ≤ 3M(2^p − 3^O): das Maximum ist mindestens O·3^(O−1)/(2^p − 3^O). |
+| `Collatz/HarmonicCycle.lean` | Satz 162: Kehrwertsumme eines Zyklus, ∑ 1/x ≤ 3(2^p − 3^O)/3^O über die ungeraden Glieder; Zählform: höchstens 3y(2^p − 3^O)/3^O ungerade Glieder ≤ y; Satz 161 als Spezialfall y = M. |
 | `Collatz/FourKids.lean` | Vier Kinder pro Knoten (Satz 46): mit c ist auch 64c+21 Vorfahre; C(t,a)·C(t,h) verschiedene Zahlen ≤ 5·6^a·22^(t−a)·64^h erreichen die 1, Exponent ≈ 0.374; ebenso für Gegenbeispiele |
 | `Collatz/Krasikov.lean` | Rückwärtsbaum mit Buchführung modulo 3^J (Methode von Krasikov): allgemeiner Zählsatz aus einer Tabelle (Zertifikat) und Block-Iteration für alle Grössen |
 | `Collatz/KrasikovFast.lean` | Zeilenweise Tabellenrechnung `fastNext` (verschieben, addieren, Minimum), bewiesen gleich `nextT`, für den Kernel etwa 25-mal schneller |
