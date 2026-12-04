@@ -158,3 +158,4 @@ import Collatz.MinProductBound
 import Collatz.MinProductTransfer
 import Collatz.OddDensityUniform
 import Collatz.DoubleOddUniform
+import Collatz.MaxProductBound

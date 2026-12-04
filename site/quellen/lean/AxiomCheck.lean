@@ -330,3 +330,5 @@ Standard-Axiome von Lean (`propext`, `Classical.choice`, `Quot.sound`), kein `so
 #print axioms Collatz.orbitMin_density_linear
 #print axioms Collatz.odds_le_double_odd_cf
 #print axioms Collatz.orbitMin_double_odd_uniform
+#print axioms Collatz.cycle_product_bound_le
+#print axioms Collatz.cycle_max_lower
